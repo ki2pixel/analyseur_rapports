@@ -56,6 +56,7 @@ from libs.web import (
     resource_lock,
     init_app_security,
 )
+from libs.web.markdown import render_markdown
 
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = BASE_DIR.parents[1]
@@ -153,9 +154,25 @@ app.jinja_env.filters["fr_datetime"] = _format_fr_datetime
 app.jinja_env.filters["eur"] = format_eur
 app.jinja_env.filters["amount"] = format_amount_plain
 app.jinja_env.filters["rate"] = format_rate
-app.jinja_env.filters["qty"] = lambda value: str(value or "1.00").replace(".", ",")
-app.jinja_env.filters["status_label"] = lambda value: STATUS_LABELS.get(value, value)
-app.jinja_env.filters["status_badge"] = lambda value: STATUS_BADGES.get(value, "badge--neutral")
+
+
+def _format_qty(value: Any) -> str:
+    return str(value or "1.00").replace(".", ",")
+
+
+def _format_status_label(value: Any) -> str:
+    key = "" if value is None else str(value)
+    return STATUS_LABELS.get(key, key)
+
+
+def _format_status_badge(value: Any) -> str:
+    key = "" if value is None else str(value)
+    return STATUS_BADGES.get(key, "badge--neutral")
+
+
+app.jinja_env.filters["qty"] = _format_qty
+app.jinja_env.filters["status_label"] = _format_status_label
+app.jinja_env.filters["status_badge"] = _format_status_badge
 
 
 def _format_score(value: Any) -> str:
@@ -166,11 +183,17 @@ def _format_score(value: Any) -> str:
 
 
 app.jinja_env.filters["score"] = _format_score
-app.jinja_env.globals["font_uri"] = _font_data_uri
-app.jinja_env.globals["category_labels"] = CATEGORY_LABELS
-app.jinja_env.globals["category_keys"] = CATEGORY_KEYS
-app.jinja_env.globals["billing_bases"] = BILLING_BASES
-app.jinja_env.globals["status_labels"] = STATUS_LABELS
+
+
+@app.context_processor
+def _inject_billing_template_globals() -> Dict[str, Any]:
+    return {
+        "font_uri": _font_data_uri,
+        "category_labels": CATEGORY_LABELS,
+        "category_keys": CATEGORY_KEYS,
+        "billing_bases": BILLING_BASES,
+        "status_labels": STATUS_LABELS,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -489,7 +512,7 @@ def _load_version_for_request(
 ) -> Tuple[Optional[dict], Optional[dict]]:
     project = _load_project(month)
     if version_number:
-        version = store.load_version(month, int(version_number), BILLING_DATA_DIR)
+        version = store.load_version(month, version_number, BILLING_DATA_DIR)
     else:
         version = _current_version(project)
     return project, version
@@ -736,7 +759,7 @@ def new_version():
 
 
 def _load_draft_for_update(month: str, version_number: int):
-    version = store.load_version(month, int(version_number), BILLING_DATA_DIR)
+    version = store.load_version(month, version_number, BILLING_DATA_DIR)
     if version is None:
         raise ValueError("Version introuvable.")
     if version.get("status") != "brouillon":
@@ -1193,9 +1216,12 @@ def guide():
         content = path.read_text(encoding="utf-8")
     except OSError:
         return "Guide indisponible.", 404
+    rendered_html, toc = render_markdown(content)
     return render_template(
         "guide.html",
         content=content,
+        guide_html=rendered_html,
+        guide_toc=toc,
         current_month=request.args.get("month"),
     )
 

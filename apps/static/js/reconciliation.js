@@ -12,6 +12,7 @@
     tabs.forEach(function (tab) {
       const active = tab.getAttribute("data-filter") === filter;
       tab.classList.toggle("is-active", active);
+      tab.classList.toggle("active", active);
       tab.setAttribute("aria-selected", active ? "true" : "false");
     });
   }

@@ -125,7 +125,14 @@ def test_guide_route_renders_markdown(billing_client):
     html = response.get_data(as_text=True)
     assert "Guide de facturation" in html
     assert "Mois avec écarts" in html
-    assert '<pre class="guide-pre">' in html
+    assert 'class="card-body p-6 guide-markdown"' in html
+    assert "<h2 id=" in html
+    assert "<table " in html
+    assert '<pre class="guide-code">' in html
+    assert 'class="card guide-toc"' in html
+    assert '<blockquote class="guide-callout">' in html
+    assert 'class="list-unstyled guide-checklist"' in html
+    assert '<pre class="guide-pre">' not in html
 
 
 def test_create_draft_and_exports(billing_client):

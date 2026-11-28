@@ -57,52 +57,66 @@
     return span;
   }
 
-  function renderOverlaps(overlaps) {
-    if (!overlapBox) return;
-    overlapBox.replaceChildren();
-    if (!Array.isArray(overlaps) || !overlaps.length) return;
+  function renderAlertCard(container, titleText, introText, items) {
+    if (!container) return;
+    container.replaceChildren();
+    if (!Array.isArray(items) || !items.length) return;
 
-    const panel = document.createElement("div");
-    panel.className = "panel panel--warn";
-    const title = document.createElement("h3");
-    title.textContent = "Chevauchements de BDC détectés";
-    panel.appendChild(title);
+    const card = document.createElement("div");
+    card.className = "card border border-warning";
+    const body = document.createElement("div");
+    body.className = "card-body";
 
-    const intro = document.createElement("p");
-    intro.className = "muted";
-    intro.textContent =
-      "Les lots suivants sont revendiqués par plusieurs bons de commande du même import.";
-    panel.appendChild(intro);
+    const title = document.createElement("h5");
+    title.className = "card-title text-warning d-flex align-items-center gap-2 mb-2";
+    const icon = document.createElement("i");
+    icon.className = "icon-base ti tabler-alert-triangle icon-sm";
+    icon.setAttribute("aria-hidden", "true");
+    title.appendChild(icon);
+    title.appendChild(document.createTextNode(titleText));
+    body.appendChild(title);
+
+    if (introText) {
+      const intro = document.createElement("p");
+      intro.className = "text-body-secondary mb-2";
+      intro.textContent = introText;
+      body.appendChild(intro);
+    }
 
     const list = document.createElement("ul");
-    overlaps.forEach(function (overlap) {
+    list.className = "mb-0 ps-4";
+    items.forEach(function (entry) {
       const item = document.createElement("li");
-      item.textContent = `Lot ${overlap.lot} — ${(overlap.bdc_numbers || []).join(", ")}`;
+      item.textContent = entry;
       list.appendChild(item);
     });
-    panel.appendChild(list);
-    overlapBox.appendChild(panel);
+    body.appendChild(list);
+    card.appendChild(body);
+    container.appendChild(card);
+  }
+
+  function renderOverlaps(overlaps) {
+    if (!Array.isArray(overlaps) || !overlaps.length) {
+      if (overlapBox) overlapBox.replaceChildren();
+      return;
+    }
+    const items = overlaps.map(function (overlap) {
+      return `Lot ${overlap.lot} — ${(overlap.bdc_numbers || []).join(", ")}`;
+    });
+    renderAlertCard(
+      overlapBox,
+      "Chevauchements de BDC détectés",
+      "Les lots suivants sont revendiqués par plusieurs bons de commande du même import.",
+      items
+    );
   }
 
   function renderBatchWarnings(warnings) {
-    if (!batchWarningsBox) return;
-    batchWarningsBox.replaceChildren();
-    if (!Array.isArray(warnings) || !warnings.length) return;
-
-    const panel = document.createElement("div");
-    panel.className = "panel panel--warn";
-    const title = document.createElement("h3");
-    title.textContent = "Avertissements du batch";
-    panel.appendChild(title);
-
-    const list = document.createElement("ul");
-    warnings.forEach(function (warning) {
-      const item = document.createElement("li");
-      item.textContent = warning;
-      list.appendChild(item);
-    });
-    panel.appendChild(list);
-    batchWarningsBox.appendChild(panel);
+    if (!Array.isArray(warnings) || !warnings.length) {
+      if (batchWarningsBox) batchWarningsBox.replaceChildren();
+      return;
+    }
+    renderAlertCard(batchWarningsBox, "Avertissements du batch", "", warnings);
   }
 
   function renderDocuments(documents, failedFiles) {
@@ -111,10 +125,17 @@
 
     (documents || []).forEach(function (doc) {
       const status = doc.status || "ok";
+      const col = document.createElement("div");
+      col.className = "col-md-6 col-xl-4";
+
       const card = document.createElement("article");
-      card.className = "doc-card";
-      if (status === "partial") card.classList.add("doc-card--partial");
-      if (status === "failed") card.classList.add("doc-card--failed");
+      card.className = "doc-card card-border-shadow-primary";
+      if (status === "partial") {
+        card.className = "doc-card doc-card--partial card-border-shadow-warning";
+      }
+      if (status === "failed") {
+        card.className = "doc-card doc-card--failed card-border-shadow-danger";
+      }
 
       const head = document.createElement("div");
       head.className = "doc-card__head";
@@ -128,6 +149,7 @@
       articles.className = "badge badge--neutral";
       articles.textContent = `${doc.articles_count || 0} article(s)`;
       head.appendChild(articles);
+
       if (doc.bdc_format === "detailed") {
         const annexCount = doc.annex_videos_count || 0;
         head.appendChild(
@@ -220,12 +242,16 @@
         card.appendChild(list);
       }
 
-      documentsBox.appendChild(card);
+      col.appendChild(card);
+      documentsBox.appendChild(col);
     });
 
     (failedFiles || []).forEach(function (failure) {
+      const col = document.createElement("div");
+      col.className = "col-md-6 col-xl-4";
+
       const card = document.createElement("article");
-      card.className = "doc-card doc-card--error";
+      card.className = "doc-card doc-card--error card-border-shadow-danger";
 
       const head = document.createElement("div");
       head.className = "doc-card__head";
@@ -241,7 +267,8 @@
       message.textContent = failure.error || "Erreur de lecture du PDF.";
       card.appendChild(message);
 
-      documentsBox.appendChild(card);
+      col.appendChild(card);
+      documentsBox.appendChild(col);
     });
   }
 

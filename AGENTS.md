@@ -94,7 +94,7 @@ Defaults: bind **loopback**, **debug off**. Override with `APP_HOST` / `APP_DEBU
 
 ## UI conventions
 
-- Dark theme lives in `apps/static/css/global.css` (Space Grotesk / Plus Jakarta Sans, accents `#f45b69` / `#2fd6c5`); no TailwindCSS.
+- Dark theme (locked `data-bs-theme="dark"`) lives in `apps/static/vendor/vuexy/` (Bootstrap 5.3.5 / Vuexy CSS subset: `core.css`, `bs-stepper.css`, `app-invoice.css`, `page-auth.css`, pruned `tabler-subset.css`) layered with `apps/static/css/global.css` (`Public Sans` self-hosted `.woff2`, primary `#7367f0`); no TailwindCSS and no prebuilt Vuexy webpack JS (CSP-safe vanilla JS only).
 - Set `active_page` in each page template so the shared nav and `_ritual_stepper.html` highlight the right act.
 - Keep the global month selector (`data-month-form`) and propagate `?month=YYYY-MM` in inter-app links.
 - No inline scripts (CSP `script-src 'self'`); inline styles are only for dynamic widths (score gauge, balance and stacked bars).

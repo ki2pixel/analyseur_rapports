@@ -15,30 +15,87 @@ LOOPBACK_ADDRS = frozenset({"127.0.0.1", "::1", "localhost"})
 
 _AUTH_PAGE = """
 <!doctype html>
-<html lang="fr">
+<html
+  lang="fr"
+  class="layout-wide customizer-hide"
+  dir="ltr"
+  data-skin="default"
+  data-bs-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Authentification</title>
-  <link rel="stylesheet" href="/static/css/global.css" />
+  <title>Authentification — Camille Reporting</title>
+  <link rel="stylesheet" href="{{ static_url('vendor/vuexy/core.css') }}" />
+  <link rel="stylesheet" href="{{ static_url('vendor/vuexy/page-auth.css') }}" />
+  <link rel="stylesheet" href="{{ static_url('vendor/vuexy/tabler-subset.css') }}" />
+  <link rel="stylesheet" href="{{ static_url('css/global.css') }}" />
 </head>
-<body class="auth-page">
-  <div class="main-content auth-shell">
-    <h1>Accès protégé</h1>
-    <p>Saisissez le jeton défini dans <code>ADMIN_TOKEN</code> (fichier <code>.env</code>).</p>
-    <p class="muted muted--tight">
-      En accès local (<code>127.0.0.1</code>), l'auth est normalement automatique.
-      Si vous voyez cette page, vérifiez <code>TRUST_LOOPBACK_AUTH</code> ou saisissez le jeton une fois.
-    </p>
-    {% if error %}<p class="auth-error">{{ error }}</p>{% endif %}
-    <form method="post" action="{{ auth_url }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-      <input type="hidden" name="next" value="{{ next_url }}"/>
-      <label for="token">ADMIN_TOKEN</label>
-      <input id="token" name="token" type="password" autocomplete="current-password" required class="mt-sm mb-md"/>
-      <button type="submit" class="btn btn-primary">Continuer</button>
-    </form>
+<body class="auth-page no-topbar">
+  <div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+      <div class="authentication-inner py-6 auth-shell">
+        <div class="card">
+          <div class="card-body">
+            <div class="app-brand justify-content-center mb-6">
+              <span class="app-brand-link gap-2">
+                <span class="app-brand-logo demo text-primary">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                  </svg>
+                </span>
+                <span class="app-brand-text demo text-heading fw-bold">Camille Reporting</span>
+              </span>
+            </div>
+
+            <h4 class="mb-1">Accès protégé</h4>
+            <p class="mb-4 text-body-secondary">
+              Saisissez le jeton défini dans <code>ADMIN_TOKEN</code> (fichier <code>.env</code>).
+            </p>
+            <div class="alert alert-info mb-4" role="note">
+              <small>
+                En accès local (<code>127.0.0.1</code>), l'authentification est normalement automatique.
+                Vérifiez <code>TRUST_LOOPBACK_AUTH</code> ou saisissez le jeton une fois.
+              </small>
+            </div>
+
+            {% if error %}
+              <div class="alert alert-danger auth-error mb-4" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" action="{{ auth_url }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+              <input type="hidden" name="next" value="{{ next_url }}"/>
+              <div class="mb-5 form-password-toggle">
+                <label class="form-label" for="token">ADMIN_TOKEN</label>
+                <div class="input-group input-group-merge">
+                  <input
+                    id="token"
+                    name="token"
+                    type="password"
+                    class="form-control"
+                    autocomplete="current-password"
+                    placeholder="••••••••••••"
+                    required
+                    autofocus />
+                  <button
+                    type="button"
+                    class="input-group-text cursor-pointer"
+                    data-password-toggle="token"
+                    aria-label="Afficher ou masquer le jeton">
+                    <i class="icon-base ti tabler-eye-off"></i>
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary d-grid w-100">Continuer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+  <script src="{{ static_url('js/global.js') }}"></script>
 </body>
 </html>
 """

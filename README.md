@@ -231,7 +231,7 @@ apps/
   reporting/         # archives / batches → rapports + tiroir des fichiers atypiques
   reconciliation/    # score, inspecteur d’écarts, exports certifiés
   billing/           # base de facturation versionnée, contrôles et récapitulatifs
-  static/            # CSS (global, dashboard, print-report), polices woff2 et JS (global, dashboard, bdc_convert, reporting, reconciliation)
+  static/            # CSS (vendor/vuexy, global, dashboard, print-report), polices woff2 et JS (global, dashboard, bdc_convert, reporting, reconciliation)
   templates/         # base.html + _ritual_stepper.html
 libs/
   schemas/           # contrat dataclass partagé

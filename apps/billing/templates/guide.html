@@ -3,15 +3,59 @@
 {% set active_page = 'billing' %}
 
 {% block content %}
-<main class="container animate-fade-in">
-  <section class="panel">
-    <p class="eyebrow">Acte 4 · Documentation</p>
-    <h1>Guide de facturation</h1>
-    <p class="muted lead">
-      Scénarios de régularisation, statuts et check-list. Cette page affiche le contenu
-      de <code>apps/billing/README.md</code>.
-    </p>
-    <pre class="guide-pre">{{ content }}</pre>
-  </section>
-</main>
+<div class="row g-6 animate-fade-in">
+  <div class="col-12">
+    <section class="card">
+      <div class="card-body">
+        <div class="flex-between">
+          <div class="d-flex align-items-start gap-3">
+            <span class="avatar avatar-md rounded bg-label-primary flex-shrink-0 d-inline-flex align-items-center justify-content-center">
+              <i class="icon-base ti tabler-book icon-md"></i>
+            </span>
+            <div>
+              <p class="eyebrow">Acte 4 · Documentation</p>
+              <h1 class="h3 mb-1">Guide de facturation</h1>
+              <p class="text-body-secondary lead mb-0">
+                Scénarios de régularisation, statuts, transitions et check-list mensuelle issus de
+                <code>apps/billing/README.md</code>.
+              </p>
+            </div>
+          </div>
+          <a class="btn btn-sm btn-label-secondary" href="{{ url_for('index') }}{% if current_month %}?month={{ current_month }}{% endif %}">
+            <i class="icon-base ti tabler-chevron-left icon-xs me-1"></i>
+            Retour à la facturation
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {% if guide_toc %}
+    <div class="col-lg-4 col-xl-3">
+      <nav class="card guide-toc" aria-label="Sommaire du guide">
+        <div class="card-body">
+          <p class="eyebrow mb-3">Sommaire</p>
+          <ul class="list-unstyled mb-0 guide-toc__list">
+            {% for item in guide_toc %}
+              <li>
+                <a class="guide-toc__link" href="#{{ item.id }}">
+                  <i class="icon-base ti tabler-chevron-right icon-xs flex-shrink-0"></i>
+                  <span>{{ item.title }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </nav>
+    </div>
+  {% endif %}
+
+  <div class="{% if guide_toc %}col-lg-8 col-xl-9{% else %}col-12{% endif %}">
+    <article class="card">
+      <div class="card-body p-6 guide-markdown">
+        {{ guide_html }}
+      </div>
+    </article>
+  </div>
+</div>
 {% endblock %}

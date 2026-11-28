@@ -1,71 +1,83 @@
 {% set current_step = {'bdc': 1, 'reporting': 2, 'reconciliation': 3, 'billing': 4}.get(active_page|default(''), 0) %}
-<section class="ritual-shell" aria-label="Mission mensuelle en quatre actes">
-  <div class="ritual-shell__context">
-    <p class="eyebrow">Mission mensuelle</p>
-    <strong>
-      {% if current_month_value %}Mois cible : {{ current_month_value }}{% else %}Sélectionnez un mois{% endif %}
-    </strong>
+<section class="card mb-6 ritual-shell" aria-label="Mission mensuelle en quatre actes">
+  <div class="card-body p-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="eyebrow mb-0">Mission mensuelle en 4 actes</span>
+      </div>
+      <span class="badge {% if current_month_value %}bg-label-primary{% else %}bg-label-secondary{% endif %}">
+        <i class="icon-base ti tabler-calendar icon-xs"></i>
+        {% if current_month_value %}Mois cible : {{ current_month_value }}{% else %}Sélectionnez un mois{% endif %}
+      </span>
+    </div>
+
+    <ol class="ritual-stepper">
+      <li class="ritual-step {% if current_step == 1 %}is-active{% elif current_step > 1 %}is-done{% endif %}">
+        <a href="{{ service_urls.bdc }}{{ month_qs }}" {% if current_step==1 %}aria-current="step" {% endif %}>
+          <span class="ritual-step__index" aria-hidden="true">
+            {% if current_step > 1 %}<i class="icon-base ti tabler-check icon-sm"></i>{% else %}1{% endif %}
+          </span>
+          <span class="ritual-step__body">
+            <span class="ritual-step__top">
+              <strong>Acte 1 · Commandes</strong>
+              <span class="ritual-step__state">
+                {% if current_step == 1 %}En cours{% elif current_step > 1 %}Terminé{% else %}À venir{% endif %}
+              </span>
+            </span>
+            <small>Scanner les PDF et vérifier les chevauchements BDC</small>
+          </span>
+        </a>
+      </li>
+
+      <li class="ritual-step {% if current_step == 2 %}is-active{% elif current_step > 2 %}is-done{% endif %}">
+        <a href="{{ service_urls.reporting }}{{ month_qs }}" {% if current_step==2 %}aria-current="step" {% endif %}>
+          <span class="ritual-step__index" aria-hidden="true">
+            {% if current_step > 2 %}<i class="icon-base ti tabler-check icon-sm"></i>{% else %}2{% endif %}
+          </span>
+          <span class="ritual-step__body">
+            <span class="ritual-step__top">
+              <strong>Acte 2 · Production</strong>
+              <span class="ritual-step__state">
+                {% if current_step == 2 %}En cours{% elif current_step > 2 %}Terminé{% else %}À venir{% endif %}
+              </span>
+            </span>
+            <small>Analyser les lots produits et écarter jingles/doublons</small>
+          </span>
+        </a>
+      </li>
+
+      <li class="ritual-step {% if current_step == 3 %}is-active{% elif current_step > 3 %}is-done{% endif %}">
+        <a href="{{ service_urls.reconciliation }}{{ month_qs }}" {% if current_step==3 %}aria-current="step" {% endif
+          %}>
+          <span class="ritual-step__index" aria-hidden="true">
+            {% if current_step > 3 %}<i class="icon-base ti tabler-check icon-sm"></i>{% else %}3{% endif %}
+          </span>
+          <span class="ritual-step__body">
+            <span class="ritual-step__top">
+              <strong>Acte 3 · Équilibrage</strong>
+              <span class="ritual-step__state">
+                {% if current_step == 3 %}En cours{% elif current_step > 3 %}Terminé{% else %}À venir{% endif %}
+              </span>
+            </span>
+            <small>Réconcilier, inspecter les écarts et certifier le mois</small>
+          </span>
+        </a>
+      </li>
+
+      <li class="ritual-step {% if current_step == 4 %}is-active{% endif %}">
+        <a href="{{ service_urls.billing }}{{ month_qs }}" {% if current_step==4 %}aria-current="step" {% endif %}>
+          <span class="ritual-step__index" aria-hidden="true">4</span>
+          <span class="ritual-step__body">
+            <span class="ritual-step__top">
+              <strong>Acte 4 · Facturation</strong>
+              <span class="ritual-step__state">
+                {% if current_step == 4 %}En cours{% else %}À venir{% endif %}
+              </span>
+            </span>
+            <small>Versionner la base, contrôler et préparer l’envoi client</small>
+          </span>
+        </a>
+      </li>
+    </ol>
   </div>
-  <ol class="ritual-stepper">
-    <li class="ritual-step {% if current_step == 1 %}is-active{% elif current_step > 1 %}is-done{% endif %}">
-      <a
-        href="{{ service_urls.bdc }}{{ month_qs }}"
-        {% if current_step == 1 %}aria-current="step"{% endif %}
-      >
-        <span class="ritual-step__index" aria-hidden="true">{% if current_step > 1 %}✓{% else %}1{% endif %}</span>
-        <span class="ritual-step__body">
-          <strong>Acte 1 · Réception commandes</strong>
-          <small>Scanner les PDF et vérifier les chevauchements BDC</small>
-        </span>
-        <span class="ritual-step__state">
-          {% if current_step == 1 %}En cours{% elif current_step > 1 %}Terminé{% else %}À venir{% endif %}
-        </span>
-      </a>
-    </li>
-    <li class="ritual-step {% if current_step == 2 %}is-active{% elif current_step > 2 %}is-done{% endif %}">
-      <a
-        href="{{ service_urls.reporting }}{{ month_qs }}"
-        {% if current_step == 2 %}aria-current="step"{% endif %}
-      >
-        <span class="ritual-step__index" aria-hidden="true">{% if current_step > 2 %}✓{% else %}2{% endif %}</span>
-        <span class="ritual-step__body">
-          <strong>Acte 2 · Scan production</strong>
-          <small>Analyser les lots produits et écarter jingles/doublons</small>
-        </span>
-        <span class="ritual-step__state">
-          {% if current_step == 2 %}En cours{% elif current_step > 2 %}Terminé{% else %}À venir{% endif %}
-        </span>
-      </a>
-    </li>
-    <li class="ritual-step {% if current_step == 3 %}is-active{% elif current_step > 3 %}is-done{% endif %}">
-      <a
-        href="{{ service_urls.reconciliation }}{{ month_qs }}"
-        {% if current_step == 3 %}aria-current="step"{% endif %}
-      >
-        <span class="ritual-step__index" aria-hidden="true">{% if current_step > 3 %}✓{% else %}3{% endif %}</span>
-        <span class="ritual-step__body">
-          <strong>Acte 3 · Équilibrage &amp; victoire</strong>
-          <small>Réconcilier, inspecter les écarts et certifier le mois</small>
-        </span>
-        <span class="ritual-step__state">
-          {% if current_step == 3 %}En cours{% elif current_step > 3 %}Terminé{% else %}À venir{% endif %}
-        </span>
-      </a>
-    </li>
-    <li class="ritual-step {% if current_step == 4 %}is-active{% endif %}">
-      <a
-        href="{{ service_urls.billing }}{{ month_qs }}"
-        {% if current_step == 4 %}aria-current="step"{% endif %}
-      >
-        <span class="ritual-step__index" aria-hidden="true">4</span>
-        <span class="ritual-step__body">
-          <strong>Acte 4 · Facturation &amp; envoi</strong>
-          <small>Versionner la base, contrôler et préparer l’envoi client</small>
-        </span>
-        <span class="ritual-step__state">
-          {% if current_step == 4 %}En cours{% else %}À venir{% endif %}
-        </span>
-      </a>
-    </li>
-  </ol>
 </section>

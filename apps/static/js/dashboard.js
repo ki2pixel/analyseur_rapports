@@ -18,13 +18,13 @@
         const uptime = card.querySelector('[data-role="uptime"]');
         if (entry.running) {
           pill.textContent = "En cours";
-          pill.classList.add("running");
-          pill.classList.remove("stopped");
+          pill.classList.add("running", "bg-label-success");
+          pill.classList.remove("stopped", "bg-label-secondary");
           uptime.textContent = entry.uptime ? `${entry.uptime}s` : "—";
         } else {
           pill.textContent = "Arrêté";
-          pill.classList.remove("running");
-          pill.classList.add("stopped");
+          pill.classList.remove("running", "bg-label-success");
+          pill.classList.add("stopped", "bg-label-secondary");
           uptime.textContent = "—";
         }
       });

@@ -1,6 +1,6 @@
 window.App = {
   /**
-   * Affiche une notification toast
+   * Affiche une notification toast (style Vuexy, CSP-safe).
    * @param {string} title - Titre du toast
    * @param {string} message - Message optionnel
    * @param {string} type - 'success', 'error', ou 'info'
@@ -10,13 +10,29 @@ window.App = {
     const container = document.getElementById("toast-container");
     if (!container) return;
 
-    const toast = document.createElement("div");
-    toast.className = `toast toast--${type}`;
+    const iconMap = {
+      success: "tabler-circle-check text-success",
+      error: "tabler-alert-circle text-danger",
+      info: "tabler-info-circle text-info",
+    };
 
-    const titleEl = document.createElement("div");
+    const toast = document.createElement("div");
+    toast.className = `bs-toast toast show toast--${type}`;
+    toast.setAttribute("role", "alert");
+
+    const head = document.createElement("div");
+    head.className = "toast__head";
+
+    const icon = document.createElement("i");
+    icon.className = `icon-base ti ${iconMap[type] || iconMap.info} icon-sm`;
+    icon.setAttribute("aria-hidden", "true");
+    head.appendChild(icon);
+
+    const titleEl = document.createElement("span");
     titleEl.className = "toast__title";
     titleEl.textContent = title;
-    toast.appendChild(titleEl);
+    head.appendChild(titleEl);
+    toast.appendChild(head);
 
     if (message) {
       const msgEl = document.createElement("div");
@@ -29,9 +45,16 @@ window.App = {
 
     setTimeout(() => {
       toast.classList.add("toast--closing");
-      toast.addEventListener("animationend", () => {
-        toast.remove();
-      });
+      toast.addEventListener(
+        "animationend",
+        () => {
+          toast.remove();
+        },
+        { once: true }
+      );
+      setTimeout(() => {
+        if (toast.isConnected) toast.remove();
+      }, 400);
     }, duration);
   },
 
@@ -56,8 +79,7 @@ window.App = {
   fetchJson: async function (url, options = {}) {
     const opts = Object.assign({}, options);
     const method = (opts.method || "GET").toUpperCase();
-    const headers = window.App.authHeaders(opts.headers || {});
-    opts.headers = headers;
+    opts.headers = window.App.authHeaders(opts.headers || {});
 
     let response;
     try {
@@ -109,17 +131,29 @@ window.App = {
   },
 
   initMobileNav: function () {
-    const topbar = document.getElementById("topbar");
+    const root = document.documentElement;
+    const menu = document.getElementById("layout-menu");
     const toggle = document.getElementById("navToggle");
-    const links = document.getElementById("topbar-links");
+    const collapseBtn = document.getElementById("navCollapse");
     const backdrop = document.getElementById("navBackdrop");
-    if (!topbar || !toggle || !links) return;
+    if (!menu) return;
 
-    function setOpen(open) {
-      topbar.classList.toggle("is-open", open);
+    const COLLAPSE_KEY = "camille:sidebar-collapsed";
+    const isDesktop = () => window.innerWidth >= 1200;
+
+    try {
+      if (isDesktop() && localStorage.getItem(COLLAPSE_KEY) === "1") {
+        root.classList.add("layout-menu-collapsed");
+      }
+    } catch (_err) { }
+
+    function setMobileOpen(open) {
+      root.classList.toggle("layout-menu-expanded", open);
       document.body.classList.toggle("nav-open", open);
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+      }
       if (backdrop) {
         if (open) {
           backdrop.removeAttribute("hidden");
@@ -129,28 +163,66 @@ window.App = {
       }
     }
 
-    function close() {
-      setOpen(false);
+    function closeMobile() {
+      setMobileOpen(false);
     }
 
-    toggle.addEventListener("click", function () {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      setOpen(!open);
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        const isOpen = root.classList.contains("layout-menu-expanded");
+        setMobileOpen(!isOpen);
+      });
+    }
+
+    if (collapseBtn) {
+      collapseBtn.addEventListener("click", function () {
+        if (isDesktop()) {
+          const collapsed = root.classList.toggle("layout-menu-collapsed");
+          root.classList.remove("layout-menu-hover");
+          try {
+            localStorage.setItem(COLLAPSE_KEY, collapsed ? "1" : "0");
+          } catch (_err) { }
+        } else {
+          closeMobile();
+        }
+      });
+    }
+
+    menu.addEventListener("mouseenter", function () {
+      if (isDesktop() && root.classList.contains("layout-menu-collapsed")) {
+        root.classList.add("layout-menu-hover");
+      }
+    });
+
+    menu.addEventListener("mouseleave", function () {
+      root.classList.remove("layout-menu-hover");
     });
 
     if (backdrop) {
-      backdrop.addEventListener("click", close);
+      backdrop.addEventListener("click", closeMobile);
     }
 
-    links.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", close);
+    menu.querySelectorAll("a.menu-link").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (!isDesktop()) closeMobile();
+      });
     });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
-        close();
+        closeMobile();
       }
     });
+  },
+
+  initScrollHeader: function () {
+    const page = document.querySelector(".layout-page");
+    if (!page) return;
+    function onScroll() {
+      page.classList.toggle("window-scrolled", window.scrollY > 4);
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
   },
 
   initMonthSelector: function () {
@@ -164,13 +236,30 @@ window.App = {
       }
     });
   },
+
+  initPasswordToggles: function () {
+    document.querySelectorAll("[data-password-toggle]").forEach(function (btn) {
+      const targetId = btn.getAttribute("data-password-toggle");
+      const input = targetId ? document.getElementById(targetId) : null;
+      const icon = btn.querySelector("i");
+      if (!input) return;
+      btn.addEventListener("click", function () {
+        const show = input.getAttribute("type") === "password";
+        input.setAttribute("type", show ? "text" : "password");
+        if (icon) {
+          icon.classList.toggle("tabler-eye", show);
+          icon.classList.toggle("tabler-eye-off", !show);
+        }
+      });
+    });
+  },
 };
 
 document.addEventListener("DOMContentLoaded", function () {
-  if (window.App && window.App.initMobileNav) {
+  if (window.App) {
     window.App.initMobileNav();
-  }
-  if (window.App && window.App.initMonthSelector) {
+    window.App.initScrollHeader();
     window.App.initMonthSelector();
+    window.App.initPasswordToggles();
   }
 });

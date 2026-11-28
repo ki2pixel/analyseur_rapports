@@ -7,211 +7,272 @@
 {% endblock %}
 
 {% block content %}
-<main class="container animate-fade-in">
-  <section class="panel panel--stack">
-    <div>
-      <p class="eyebrow">Service reporting</p>
-      <h1>Rapport vidéos mensuel</h1>
-      <p class="muted lead">Choisissez un mois pour générer les indicateurs de production, exporter les données et préparer le rapprochement avec la facturation.</p>
-      {% if current_month %}
-        <span class="badge badge--neutral">📅 Mois cible : {{ current_month }}</span>
-      {% endif %}
-    </div>
-    <form class="form-grid" method="post">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-      <div>
-        <label for="month">Sélection du mois</label>
-        <select id="month" name="month" required {% if not months %}disabled{% endif %}>
-          {% if not months %}
-            <option value="">Aucun mois disponible</option>
-          {% endif %}
-          {% for m in months %}
-            <option value="{{ m }}" {% if m == selected %}selected{% endif %}>{{ m }}</option>
-          {% endfor %}
-        </select>
-        {% if not months %}
-          <p class="muted muted--tight">Déposez des archives ou un batch JSON pour commencer.</p>
-        {% endif %}
-      </div>
-      <div class="flex-row">
-        <button class="primary" type="submit" {% if not months %}disabled{% endif %}>Analyser le mois</button>
-        {% if selected %}
-          <span class="muted">Mois sélectionné : {{ selected }}</span>
-          <div class="flex-row">
-            <a href="/export?month={{ selected }}" class="btn btn-secondary">Exporter HTML</a>
-            <button type="button" id="generate-json-btn" class="btn btn-secondary" data-month="{{ selected }}">Générer JSON</button>
+<div class="row g-6 animate-fade-in">
+  <div class="col-12">
+    <section class="card">
+      <div class="card-body">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
+          <div class="d-flex align-items-start gap-3">
+            <span
+              class="avatar avatar-md rounded bg-label-info flex-shrink-0 d-inline-flex align-items-center justify-content-center">
+              <i class="icon-base ti tabler-video icon-md"></i>
+            </span>
+            <div>
+              <p class="eyebrow">Acte 2 · Scan production</p>
+              <h1 class="h3 mb-2">Rapport vidéos mensuel</h1>
+              <p class="text-body-secondary lead mb-0">
+                Choisissez un mois pour générer les indicateurs de production, exporter les données et préparer le
+                rapprochement avec la facturation.
+              </p>
+            </div>
           </div>
-        {% endif %}
+          {% if current_month %}
+          <span class="badge badge--neutral">
+            <i class="icon-base ti tabler-calendar icon-xs"></i>
+            Mois cible : {{ current_month }}
+          </span>
+          {% endif %}
+        </div>
+
+        <form class="form-grid" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <div>
+            <label class="form-label" for="month">Sélection du mois</label>
+            <select class="form-select" id="month" name="month" required {% if not months %}disabled{% endif %}>
+              {% if not months %}
+              <option value="">Aucun mois disponible</option>
+              {% endif %}
+              {% for m in months %}
+              <option value="{{ m }}" {% if m==selected %}selected{% endif %}>{{ m }}</option>
+              {% endfor %}
+            </select>
+            {% if not months %}
+            <p class="muted muted--tight">Déposez des archives ou un batch JSON pour commencer.</p>
+            {% endif %}
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-primary" type="submit" {% if not months %}disabled{% endif %}>
+              <i class="icon-base ti tabler-chart-bar icon-sm me-1"></i>
+              Analyser le mois
+            </button>
+            {% if selected %}
+            <span class="badge bg-label-secondary">Mois sélectionné : {{ selected }}</span>
+            <a href="/export?month={{ selected }}" class="btn btn-label-secondary">
+              <i class="icon-base ti tabler-file-text icon-xs me-1"></i>
+              Exporter HTML
+            </a>
+            <button type="button" id="generate-json-btn" class="btn btn-label-primary" data-month="{{ selected }}">
+              <i class="icon-base ti tabler-download icon-xs me-1"></i>
+              Générer JSON
+            </button>
+            {% endif %}
+          </div>
+        </form>
       </div>
-    </form>
-  </section>
+    </section>
+  </div>
 
   {% if error %}
-    <div class="alert alert--error">{{ error }}</div>
+  <div class="col-12">
+    <div class="alert alert-danger alert--error mb-0" role="alert">{{ error }}</div>
+  </div>
   {% endif %}
 
   {% if report is not none %}
-    {% if batch_meta %}
-      <article class="panel panel--batch">
-        <div class="flex-between mb-md">
+  {% if batch_meta %}
+  <div class="col-12">
+    <article class="card border border-info-subtle">
+      <div class="card-body">
+        <div class="flex-between mb-4">
           <div>
             <p class="eyebrow">Index mensuel consolidé</p>
-            <h2>Données issues de l’index {{ batch_meta.batch_id }}</h2>
+            <h2 class="h5 mb-0">Données issues de l’index {{ batch_meta.batch_id }}</h2>
           </div>
-          <a class="btn btn-secondary" href="/export?month={{ batch_meta.batch_id }}">Recalculer</a>
+          <a class="btn btn-sm btn-label-secondary" href="/export?month={{ batch_meta.batch_id }}">
+            <i class="icon-base ti tabler-refresh icon-xs me-1"></i>
+            Recalculer
+          </a>
         </div>
-        <div class="stats-grid">
-          <div class="stat--plain">
-            <span class="stat__label">Généré le</span>
-            <strong class="stat__value--md">{{ batch_meta.generated_at }}</strong>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="field-card">
+              <span class="eyebrow d-block">Généré le</span>
+              <strong class="fs-6">{{ batch_meta.generated_at }}</strong>
+            </div>
           </div>
-          <div class="stat--plain">
-            <span class="stat__label">Sources</span>
-            <strong class="stat__value--md">{{ batch_meta.sources | join(', ') }}</strong>
+          <div class="col-sm-6 col-lg-3">
+            <div class="field-card">
+              <span class="eyebrow d-block">Sources</span>
+              <strong class="fs-6">{{ batch_meta.sources | join(', ') }}</strong>
+            </div>
           </div>
-          <div class="stat--plain">
-            <span class="stat__label">Bons de commande</span>
-            <strong class="stat__value--md">{{ batch_meta.orders }}</strong>
+          <div class="col-sm-6 col-lg-3">
+            <div class="field-card">
+              <span class="eyebrow d-block">Bons de commande</span>
+              <strong class="fs-5">{{ batch_meta.orders }}</strong>
+            </div>
           </div>
-          <div class="stat--plain">
-            <span class="stat__label">Entrées d’index</span>
-            <strong class="stat__value--md">{{ batch_meta.video_entries }}</strong>
+          <div class="col-sm-6 col-lg-3">
+            <div class="field-card">
+              <span class="eyebrow d-block">Entrées d’index</span>
+              <strong class="fs-5">{{ batch_meta.video_entries }}</strong>
+            </div>
           </div>
         </div>
         {% if batch_meta.warnings %}
-          <details class="file-drawer">
-            <summary>Fichiers écartés ou atypiques ({{ batch_meta.warnings|length }})</summary>
-            <ul>
-              {% for warning in batch_meta.warnings %}
-                <li>{{ warning }}</li>
-              {% endfor %}
-            </ul>
-          </details>
+        <details class="file-drawer mt-4">
+          <summary>Fichiers écartés ou atypiques ({{ batch_meta.warnings|length }})</summary>
+          <ul class="mt-2 mb-0 ps-4 text-body-secondary">
+            {% for warning in batch_meta.warnings %}
+            <li>{{ warning }}</li>
+            {% endfor %}
+          </ul>
+        </details>
         {% endif %}
-      </article>
-    {% endif %}
+      </div>
+    </article>
+  </div>
+  {% endif %}
 
-    <section class="panel">
-      {% if total_mp4 is not none %}
-        <div class="accordion">
-          <button
-            id="toggleSummary"
-            class="accordion__toggle"
-            aria-expanded="false"
-            aria-controls="summaryContent"
-            type="button"
-          >
-            <span class="accordion__chevron chevron" aria-hidden="true">▶</span>
+  <div class="col-12">
+    <section class="card">
+      <div class="card-body">
+        {% if total_mp4 is not none %}
+        <div class="summary-accordion mb-5">
+          <button id="toggleSummary" class="summary-accordion__toggle" aria-expanded="false"
+            aria-controls="summaryContent" type="button">
+            <span class="accordion__chevron chevron" aria-hidden="true">
+              <i class="icon-base ti tabler-chevron-right icon-sm"></i>
+            </span>
             <div>
-              <p class="eyebrow">Synthèse .mp4</p>
-              <strong>Total vidéos : {{ total_mp4 }}</strong>
+              <p class="eyebrow mb-0">Synthèse .mp4</p>
+              <strong class="fs-6">Total vidéos : {{ total_mp4 }}</strong>
             </div>
           </button>
           {% if group_totals %}
-            <div id="summaryContent" class="accordion__panel" role="region" aria-labelledby="toggleSummary">
-              {% for group_id, count in group_totals.items() %}
-                <div class="accordion__row">
-                  <span>{{ group_id }}</span>
-                  <span>{{ count }} vidéo(s)</span>
-                </div>
-              {% endfor %}
+          <div id="summaryContent" class="accordion__panel" role="region" aria-labelledby="toggleSummary">
+            {% for group_id, count in group_totals.items() %}
+            <div class="accordion__row">
+              <span>{{ group_id }}</span>
+              <span class="fw-semibold">{{ count }} vidéo(s)</span>
             </div>
+            {% endfor %}
+          </div>
           {% endif %}
         </div>
-        <div class="divider"></div>
-      {% endif %}
+        {% endif %}
 
-      {% if category_total %}
-        <div class="flex-between mb-md">
-          <div>
-            <p class="eyebrow">Répartition par durée</p>
-            <h2 class="mb-0">Barre de production</h2>
+        {% if category_total %}
+        <div class="mb-6">
+          <div class="flex-between mb-3">
+            <div>
+              <p class="eyebrow">Répartition par durée</p>
+              <h2 class="h5 mb-0">Barre de production</h2>
+            </div>
+            <span class="badge bg-label-secondary">{{ category_total }} vidéos catégorisées</span>
           </div>
-          <span class="muted">{{ category_total }} vidéos catégorisées</span>
-        </div>
-        <div class="stacked-bar" role="img" aria-label="Répartition des vidéos par catégorie de durée">
-          {% for cat, label in [
-            ("short", "Courte (<2 min)"),
-            ("standard", "Standard (2-5 min)"),
-            ("medium", "Moyenne (5-8 min)"),
-            ("long", "Longue (≥8 min)")
-          ] %}
-            {% if category_totals[cat] %}
-              <span
-                class="stacked-bar__segment stacked-bar__segment--{{ cat }}"
-                style="width: {{ category_shares[cat] }}%"
-                title="{{ label }} : {{ category_totals[cat] }}"
-              ></span>
-            {% endif %}
-          {% endfor %}
-        </div>
-        <div class="stacked-legend">
-          {% for cat, label in [
+          <div class="stacked-bar" role="img" aria-label="Répartition des vidéos par catégorie de durée">
+            {% for cat, label in [
+              ("short", "Courte (<2 min)"),
+              ("standard", "Standard (2-5 min)"),
+              ("medium", "Moyenne (5-8 min)"),
+              ("long", "Longue (≥8 min)")
+            ] %}
+              {% if category_totals[cat] %}
+                {% set seg_style = ('style="width: ' ~ category_shares[cat] ~ '%"')|safe %}
+                <span
+                  class="stacked-bar__segment stacked-bar__segment--{{ cat }}"
+                  {{ seg_style }}
+                  title="{{ label }} : {{ category_totals[cat] }}"></span>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <div class="stacked-legend">
+            {% for cat, label in [
             ("short", "Courte"),
             ("standard", "Standard"),
             ("medium", "Moyenne"),
             ("long", "Longue")
-          ] %}
-            <span><span class="stacked-legend__dot stacked-legend__dot--{{ cat }}"></span>{{ label }} : {{ category_totals[cat] }}</span>
+            ] %}
+            <span><span class="stacked-legend__dot stacked-legend__dot--{{ cat }}"></span>{{ label }} : <strong>{{
+                category_totals[cat] }}</strong></span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="row g-4">
+          {% for group in report %}
+          <div class="col-md-6 col-xl-4">
+            <article class="card border h-100">
+              <div class="card-body d-flex flex-column gap-3">
+                <header class="flex-between">
+                  <div>
+                    <p class="eyebrow mb-0">Lot produit</p>
+                    <h3 class="h5 mb-0">{{ group.id_camille }}</h3>
+                  </div>
+                  <div class="d-flex align-items-center gap-1">
+                    <span class="pill">{{ group.person }}</span>
+                    {% if batch_meta %}
+                    <span class="pill pill--batch">batch</span>
+                    {% endif %}
+                  </div>
+                </header>
+
+                {% set group_id = "%s %s"|format(group.id_camille, group.person) %}
+                {% if group_totals.get(group_id) is not none %}
+                <p class="text-body-secondary mb-0 small">Total vidéos : <strong>{{ group_totals[group_id] }}</strong>
+                </p>
+                {% endif %}
+
+                <div class="stack--tight">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-baseline">
+                      <span class="text-body-secondary small">Courte (&lt;2 min)</span>
+                      <strong>{{ group.categories['short'].count|fmt_count }}</strong>
+                    </div>
+                    {% if group.categories['short'].files %}
+                    <div class="file-dump">{{ group.categories['short'].files | join('\n') }}</div>
+                    {% endif %}
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between align-items-baseline">
+                      <span class="text-body-secondary small">Standard (2-5 min)</span>
+                      <strong>{{ group.categories['standard'].count|fmt_count }}</strong>
+                    </div>
+                    {% if group.categories['standard'].files %}
+                    <div class="file-dump">{{ group.categories['standard'].files | join('\n') }}</div>
+                    {% endif %}
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between align-items-baseline">
+                      <span class="text-body-secondary small">Moyenne (5-8 min)</span>
+                      <strong>{{ group.categories['medium'].count|fmt_count }}</strong>
+                    </div>
+                    {% if group.categories['medium'].files %}
+                    <div class="file-dump">{{ group.categories['medium'].files | join('\n') }}</div>
+                    {% endif %}
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between align-items-baseline">
+                      <span class="text-body-secondary small">Longue (≥8 min)</span>
+                      <strong>{{ group.categories['long'].count|fmt_count }}</strong>
+                    </div>
+                    {% if group.categories['long'].files %}
+                    <div class="file-dump">{{ group.categories['long'].files | join('\n') }}</div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
           {% endfor %}
         </div>
-      {% endif %}
-
-      <div class="card-grid">
-        {% for group in report %}
-          <article class="lot-card">
-            <header class="flex-between">
-              <div>
-                <p class="eyebrow">Lot produit</p>
-                <h3>{{ group.id_camille }}</h3>
-              </div>
-              <div>
-                {{ group.person }}
-                {% if batch_meta %}
-                  <span class="pill pill--batch">batch</span>
-                {% endif %}
-              </div>
-            </header>
-            {% set group_id = "%s %s"|format(group.id_camille, group.person) %}
-            {% if group_totals.get(group_id) is not none %}
-              <p class="muted">Total vidéos : {{ group_totals[group_id] }}</p>
-            {% endif %}
-            <div class="stack--tight">
-              <div>
-                <p class="muted metric-label">Courte (&lt;2 min)</p>
-                <p class="metric-value">{{ group.categories['short'].count|fmt_count }}</p>
-                {% if group.categories['short'].files %}
-                  <div class="file-dump">{{ group.categories['short'].files | join('\n') }}</div>
-                {% endif %}
-              </div>
-              <div>
-                <p class="muted metric-label">Standard (2-5 min)</p>
-                <p class="metric-value">{{ group.categories['standard'].count|fmt_count }}</p>
-                {% if group.categories['standard'].files %}
-                  <div class="file-dump">{{ group.categories['standard'].files | join('\n') }}</div>
-                {% endif %}
-              </div>
-              <div>
-                <p class="muted metric-label">Moyenne (5-8 min)</p>
-                <p class="metric-value">{{ group.categories['medium'].count|fmt_count }}</p>
-                {% if group.categories['medium'].files %}
-                  <div class="file-dump">{{ group.categories['medium'].files | join('\n') }}</div>
-                {% endif %}
-              </div>
-              <div>
-                <p class="muted metric-label">Longue (≥8 min)</p>
-                <p class="metric-value">{{ group.categories['long'].count|fmt_count }}</p>
-                {% if group.categories['long'].files %}
-                  <div class="file-dump">{{ group.categories['long'].files | join('\n') }}</div>
-                {% endif %}
-              </div>
-            </div>
-          </article>
-        {% endfor %}
       </div>
     </section>
+  </div>
   {% endif %}
-</main>
+</div>
 {% endblock %}
 
 {% block extra_js %}

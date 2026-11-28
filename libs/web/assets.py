@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from flask import Flask, url_for
@@ -39,7 +40,12 @@ def register_asset_helpers(app: Flask) -> None:
 
         from libs.web.config import get_service_urls
 
+        dashboard_url = (os.environ.get("DASHBOARD_URL") or "http://127.0.0.1:5500/").strip()
+        if not dashboard_url.endswith("/"):
+            dashboard_url = f"{dashboard_url}/"
+
         return {
             "static_url": static_url,
             "service_urls": get_service_urls(),
+            "dashboard_url": dashboard_url,
         }

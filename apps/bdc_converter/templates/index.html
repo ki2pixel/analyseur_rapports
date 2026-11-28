@@ -3,58 +3,78 @@
 {% set active_page = 'bdc' %}
 
 {% block content %}
-<main class="panel container container--narrow animate-fade-in">
-  <p class="eyebrow">Acte 1 · Réception commandes</p>
-  <h1>Conversion PDF → JSON</h1>
-  <p class="muted lead">
-    Le dossier <code>pdfs/</code> est scanné côté serveur. Un fichier
-    <code>convert_bdc_MM-YYYY.json</code> est produit automatiquement, ainsi qu’un
-    batch exploitable par le reporting et le rapprochement.
-  </p>
-  <p class="muted muted--tight">
-    Chaque PDF converti apparaît sous forme de carte avec son numéro de BDC, ses lots détectés
-    et un badge d’intégrité immédiat. Les chevauchements entre bons de commande sont signalés.
-  </p>
+<div class="row g-6 animate-fade-in">
+  <div class="col-12">
+    <section class="card">
+      <div class="card-body">
+        <div class="d-flex flex-wrap align-items-start justify-content-between gap-4">
+          <div class="d-flex align-items-start gap-3">
+            <span
+              class="avatar avatar-md rounded bg-label-primary flex-shrink-0 d-inline-flex align-items-center justify-content-center">
+              <i class="icon-base ti tabler-file-invoice icon-md"></i>
+            </span>
+            <div>
+              <p class="eyebrow">Acte 1 · Réception commandes</p>
+              <h1 class="h3 mb-2">Conversion PDF → JSON</h1>
+              <p class="text-body-secondary lead mb-2">
+                Le dossier <code>pdfs/</code> est scanné côté serveur. Un fichier
+                <code>convert_bdc_MM-YYYY.json</code> est produit automatiquement, ainsi qu’un
+                batch exploitable par le reporting et le rapprochement.
+              </p>
+              <p class="muted muted--tight">
+                Chaque PDF converti apparaît sous forme de carte avec son numéro de BDC, ses lots détectés
+                et un badge d’intégrité immédiat. Les chevauchements entre bons de commande sont signalés.
+              </p>
+            </div>
+          </div>
 
-  <button class="primary w-full mt-lg" id="convertBtn" type="button">Lancer la conversion</button>
+          <div class="d-flex flex-wrap align-items-center gap-2 ms-auto">
+            <button class="btn btn-primary" id="convertBtn" type="button">
+              <i class="icon-base ti tabler-player-play icon-sm me-1"></i>
+              Lancer la conversion
+            </button>
+          </div>
+        </div>
 
-  <div
-    id="progress"
-    class="progress"
-    aria-live="polite"
-    aria-label="Progression de la conversion"
-    aria-busy="false"
-  >
-    <div
-      id="progressBar"
-      class="progress__bar"
-      role="progressbar"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="0"
-    ></div>
+        <div class="mt-5 pt-4 border-top">
+          <div id="progress" class="progress" aria-live="polite" aria-label="Progression de la conversion"
+            aria-busy="false">
+            <div id="progressBar" class="progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+              aria-valuenow="0"></div>
+          </div>
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2">
+            <div id="actions" class="is-hidden">
+              <a id="reportLink" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-label-primary">
+                <i class="icon-base ti tabler-external-link icon-xs me-1"></i>
+                <span id="reportLinkLabel">Ouvrir le rapport</span>
+              </a>
+            </div>
+            <div id="progressLabel" class="progress__label ms-auto mt-0">En attente</div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
-  <div id="progressLabel" class="progress__label">En attente</div>
 
-  <div id="overlapAlerts" class="overlap-panel" aria-live="polite"></div>
-  <div id="batchWarnings" class="overlap-panel" aria-live="polite"></div>
-  <div id="documentCards" class="document-grid"></div>
+  <div class="col-12" id="overlapAlerts" aria-live="polite"></div>
+  <div class="col-12" id="batchWarnings" aria-live="polite"></div>
 
-  <div id="actions" class="mt-lg text-center is-hidden">
-    <a id="reportLink" href="#" target="_blank" rel="noopener" class="btn btn-secondary btn-icon">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-        <polyline points="14 2 14 8 20 8"></polyline>
-      </svg>
-      <span id="reportLinkLabel">Ouvrir le rapport</span>
-    </a>
+  <div class="col-12">
+    <div id="documentCards" class="row g-4"></div>
   </div>
 
-  <details class="tech-log">
-    <summary>Journal technique de la conversion</summary>
-    <ul id="progressLog" class="muted log-list"></ul>
-  </details>
-</main>
+  <div class="col-12">
+    <details class="card">
+      <summary class="card-body py-3 fw-medium text-body-secondary cursor-pointer">
+        <i class="icon-base ti tabler-file-text icon-sm me-1"></i>
+        Journal technique de la conversion
+      </summary>
+      <div class="card-body pt-0">
+        <ul id="progressLog" class="text-body-secondary log-list mb-0"></ul>
+      </div>
+    </details>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
