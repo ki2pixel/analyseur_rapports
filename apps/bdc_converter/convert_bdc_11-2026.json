@@ -1303,5 +1303,460 @@
         "warnings": [],
         "status": "ok",
         "source_filename": "BDC-M6-0001.pdf"
+    },
+    {
+        "numero_bdc": "BDC-M6-0006",
+        "date_commande": "26/11/2026",
+        "date_livraison": "26/11/2026",
+        "reference": "LOTS 313 à 340",
+        "references": [
+            "LOTS 313 à 340"
+        ],
+        "articles": [
+            {
+                "description": "Recadrage - vidéo courte (moins de 2 min)",
+                "quantite": "8,00",
+                "unite": "Unité",
+                "taux": "4,00",
+                "montant": "32,00"
+            },
+            {
+                "description": "Recadrage - vidéo standard (de 2 à 5 min)",
+                "quantite": "2,00",
+                "unite": "Unité",
+                "taux": "8,00",
+                "montant": "16,00"
+            },
+            {
+                "description": "Recadrage - vidéo moyenne (de 5 à 8 min)",
+                "quantite": "1,00",
+                "unite": "Unité",
+                "taux": "12,00",
+                "montant": "12,00"
+            }
+        ],
+        "totals": {
+            "subtotal": "60,00",
+            "total": "60,00"
+        },
+        "bdc_format": "detailed",
+        "period": "Lots 312 et + · 11/2026",
+        "concerned_lots": [
+            "313",
+            "315",
+            "320",
+            "326",
+            "331",
+            "334",
+            "336",
+            "340"
+        ],
+        "concerned_lots_declared_count": 8,
+        "annex_videos": [
+            {
+                "lot": "313",
+                "video_name": "PP - LRDP - Karine Dubernet.mp4",
+                "duration_text": "5 min 54",
+                "duration_sec": 354,
+                "category_label": "moyenne",
+                "montant": "12,00"
+            },
+            {
+                "lot": "315",
+                "video_name": "PP - Seul contre tous - Éric Dupond-Moretti et Marine Tondelier débattent du droit de manifester.mp4",
+                "duration_text": "1 min 31",
+                "duration_sec": 91,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "320",
+                "video_name": "6ter - LRDLR - Aline appelle un collègue avant d'emprunter une route dangereuse.mp4",
+                "duration_text": "1 min 16",
+                "duration_sec": 76,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "320",
+                "video_name": "6ter - LRDLR - Elle démarre sans refermer la porte de son camion.mp4",
+                "duration_text": "0 min 46",
+                "duration_sec": 46,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "326",
+                "video_name": "SHORT Chocoat micro ondeTOUSENCUISINE_S5_E2_TAT_M6_1.mp4",
+                "duration_text": "0 min 38",
+                "duration_sec": 38,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "331",
+                "video_name": "M6 - YAQ - EM1 - Prédiff 1 - Il a eu un coup de foudre en regardant un reportage télé.mp4",
+                "duration_text": "3 min 02",
+                "duration_sec": 182,
+                "category_label": "standard",
+                "montant": "8,00"
+            },
+            {
+                "lot": "331",
+                "video_name": "M6 - YAQ - EM1 - Prédiff 2 - Laurent interrompt l’émission pour pousser une demande en mariage.mp4",
+                "duration_text": "1 min 24",
+                "duration_sec": 84,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "334",
+                "video_name": "M6 - YAQ - EM5 - Postdiff 1 - Contre toute attente, ce papa accepte d’ouvrir le rideau.mp4",
+                "duration_text": "2 min 10",
+                "duration_sec": 130,
+                "category_label": "standard",
+                "montant": "8,00"
+            },
+            {
+                "lot": "336",
+                "video_name": "DIANE_TAT_M6.mp4",
+                "duration_text": "1 min 00",
+                "duration_sec": 60,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "340",
+                "video_name": "Extrait 7 Ingrid.mp4",
+                "duration_text": "0 min 44",
+                "duration_sec": 44,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "340",
+                "video_name": "M6+MAX - CLF - EP8 - Manon ne comprend pas le projet gaming room de julien.mp4",
+                "duration_text": "1 min 11",
+                "duration_sec": 71,
+                "category_label": "courte",
+                "montant": "4,00"
+            }
+        ],
+        "annex_declared_count": 11,
+        "annex_summary": {
+            "total_videos": "11",
+            "total_ht": "60.00",
+            "category_rows": [
+                "8 × Recadrage - vidéo courte (moins de 2 min) 32,00",
+                "2 × Recadrage - vidéo standard (de 2 à 5 min) 16,00",
+                "1 × Recadrage - vidéo moyenne (de 5 à 8 min) 12,00"
+            ],
+            "pages": [
+                2
+            ]
+        },
+        "layout": {
+            "fingerprint": "index | description | quantite | taux | montant",
+            "expected": "index | description | quantite | taux | montant",
+            "changed": false,
+            "columns": [
+                {
+                    "name": "index",
+                    "label": "#"
+                },
+                {
+                    "name": "description",
+                    "label": "Description"
+                },
+                {
+                    "name": "quantite",
+                    "label": "Quantité"
+                },
+                {
+                    "name": "taux",
+                    "label": "Taux"
+                },
+                {
+                    "name": "montant",
+                    "label": "Montant"
+                }
+            ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "source_filename": "BDC-M6-0006.pdf"
+    },
+    {
+        "numero_bdc": "BDC-M6-0011",
+        "date_commande": "01/12/2026",
+        "date_livraison": "30/11/2026",
+        "reference": "LOTS 350 à 383",
+        "references": [
+            "LOTS 350 à 383"
+        ],
+        "articles": [
+            {
+                "description": "Recadrage - vidéo courte (moins de 2 min)",
+                "quantite": "18,00",
+                "unite": "Unité",
+                "taux": "4,00",
+                "montant": "72,00"
+            },
+            {
+                "description": "Recadrage - vidéo standard (de 2 à 5 min)",
+                "quantite": "5,00",
+                "unite": "Unité",
+                "taux": "8,00",
+                "montant": "40,00"
+            }
+        ],
+        "totals": {
+            "subtotal": "112,00",
+            "total": "112,00"
+        },
+        "bdc_format": "detailed",
+        "period": "Lots 343 et + · 11/2026 · lo",
+        "concerned_lots": [
+            "350",
+            "353",
+            "354",
+            "356",
+            "359",
+            "372",
+            "373",
+            "377",
+            "379",
+            "380",
+            "383"
+        ],
+        "concerned_lots_declared_count": 11,
+        "annex_videos": [
+            {
+                "lot": "350",
+                "video_name": "UJUD - ACHAT APPART.mp4",
+                "duration_text": "2 min 20",
+                "duration_sec": 140,
+                "category_label": "standard",
+                "montant": "8,00"
+            },
+            {
+                "lot": "350",
+                "video_name": "UJUD - MAISON ANCIENNE.mp4",
+                "duration_text": "3 min 33",
+                "duration_sec": 213,
+                "category_label": "standard",
+                "montant": "8,00"
+            },
+            {
+                "lot": "350",
+                "video_name": "UJUD - RECHERCHE MAISON.mp4",
+                "duration_text": "3 min 50",
+                "duration_sec": 230,
+                "category_label": "standard",
+                "montant": "8,00"
+            },
+            {
+                "lot": "353",
+                "video_name": "UJUD - ACHATS EN LIGNE.mp4",
+                "duration_text": "1 min 44",
+                "duration_sec": 104,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "353",
+                "video_name": "UJUD - PICKUP A PIED.mp4",
+                "duration_text": "1 min 39",
+                "duration_sec": 99,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "354",
+                "video_name": "6ter - LRLDL - Un déchargement XXL pour Marie.mp4",
+                "duration_text": "1 min 04",
+                "duration_sec": 64,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "356",
+                "video_name": "Fabien est en couple avec une autre femme que Charlotte !.mp4",
+                "duration_text": "1 min 39",
+                "duration_sec": 99,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "356",
+                "video_name": "Fabien et Charlotte leur histoire est terminée… et on sait pourquoi.mp4",
+                "duration_text": "1 min 26",
+                "duration_sec": 86,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "356",
+                "video_name": "Karène veut présenter un homme très… bien pourvu à Marie-Christine !.mp4",
+                "duration_text": "0 min 50",
+                "duration_sec": 50,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "356",
+                "video_name": "Marie-Christine et Daniel se sont revus après la semaine à la ferme !.mp4",
+                "duration_text": "1 min 25",
+                "duration_sec": 85,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "359",
+                "video_name": "RECONVERTI_TAT_M6.mp4",
+                "duration_text": "2 min 49",
+                "duration_sec": 169,
+                "category_label": "standard",
+                "montant": "8,00"
+            },
+            {
+                "lot": "359",
+                "video_name": "TENTATIVE DE MEURTRE_TAT_M6.mp4",
+                "duration_text": "2 min 55",
+                "duration_sec": 175,
+                "category_label": "standard",
+                "montant": "8,00"
+            },
+            {
+                "lot": "372",
+                "video_name": "6ter - LRDLR - Maïlys improvise un coussin avec les moyens du bord.mp4",
+                "duration_text": "0 min 42",
+                "duration_sec": 42,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "373",
+                "video_name": "Des bornes de recharge électrique sans câble, c’est possible !.mp4",
+                "duration_text": "1 min 28",
+                "duration_sec": 88,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "373",
+                "video_name": "Le retour de la Peugeot 208 GTI, en version électrique.mp4",
+                "duration_text": "1 min 13",
+                "duration_sec": 73,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "373",
+                "video_name": "Un musée d’ancienne voiture américaine le long de la route 66.mp4",
+                "duration_text": "1 min 18",
+                "duration_sec": 78,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "373",
+                "video_name": "Une différence entre l’IA en Chine et en Europe.mp4",
+                "duration_text": "1 min 30",
+                "duration_sec": 90,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "377",
+                "video_name": "Cette pâtissière est complètement fan de Cyril Lignac.mp4",
+                "duration_text": "1 min 18",
+                "duration_sec": 78,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "379",
+                "video_name": "Gulli - Totally Spies - Les spies se transforment en fées.mp4",
+                "duration_text": "1 min 26",
+                "duration_sec": 86,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "380",
+                "video_name": "Gulli - Les 100 vidéos --.mp4",
+                "duration_text": "0 min 49",
+                "duration_sec": 49,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "380",
+                "video_name": "PP - Apocalypse now.mp4",
+                "duration_text": "0 min 44",
+                "duration_sec": 44,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "380",
+                "video_name": "PP - Twister.mp4",
+                "duration_text": "1 min 04",
+                "duration_sec": 64,
+                "category_label": "courte",
+                "montant": "4,00"
+            },
+            {
+                "lot": "383",
+                "video_name": "Jérôme Anthony transforme Cyril Lignac en pain d’épices.mp4",
+                "duration_text": "0 min 58",
+                "duration_sec": 58,
+                "category_label": "courte",
+                "montant": "4,00"
+            }
+        ],
+        "annex_declared_count": 23,
+        "annex_summary": {
+            "total_videos": "23",
+            "total_ht": "112.00",
+            "category_rows": [
+                "18 × Recadrage - vidéo courte (moins de 2 min) 72,00",
+                "5 × Recadrage - vidéo standard (de 2 à 5 min) 40,00"
+            ],
+            "pages": [
+                2
+            ]
+        },
+        "layout": {
+            "fingerprint": "index | description | quantite | taux | montant",
+            "expected": "index | description | quantite | taux | montant",
+            "changed": false,
+            "columns": [
+                {
+                    "name": "index",
+                    "label": "#"
+                },
+                {
+                    "name": "description",
+                    "label": "Description"
+                },
+                {
+                    "name": "quantite",
+                    "label": "Quantité"
+                },
+                {
+                    "name": "taux",
+                    "label": "Taux"
+                },
+                {
+                    "name": "montant",
+                    "label": "Montant"
+                }
+            ]
+        },
+        "warnings": [],
+        "status": "ok",
+        "source_filename": "BDC-M6-0011.pdf"
     }
 ]

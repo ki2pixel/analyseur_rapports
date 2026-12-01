@@ -1070,10 +1070,30 @@ def _summarize_bdc_orders(
     }
 
 
+def _group_video_keys(group: dict) -> Set[str]:
+    """Return normalized non-excluded video keys contained in a reporting group."""
+    keys: Set[str] = set()
+    for cat_data in (group.get("categories") or {}).values():
+        names = [
+            str(detail.get("name") or "")
+            for detail in (cat_data.get("file_details") or [])
+            if isinstance(detail, dict)
+        ]
+        if not names:
+            names = [str(name) for name in (cat_data.get("files") or [])]
+        for name in names:
+            if not name or is_excluded_video_name(name):
+                continue
+            key = _video_match_key(name)
+            if key:
+                keys.add(key)
+    return keys
+
+
 def _build_adjacent_index(
     adjacent_months: Optional[Dict[str, Dict[str, Any]]],
-) -> Dict[str, Dict[str, Any]]:
-    index: Dict[str, Dict[str, Any]] = {}
+) -> Dict[str, List[Dict[str, Any]]]:
+    index: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     if not adjacent_months:
         return index
 
@@ -1086,6 +1106,7 @@ def _build_adjacent_index(
         groups = _collect_reporting_groups(report_payload)
         adjacent_ids = set(groups)
         claims: Dict[str, Set[str]] = defaultdict(set)
+        annex_keys: Dict[str, Set[str]] = defaultdict(set)
         for order in payload.get("bdc") or []:
             if not isinstance(order, dict):
                 continue
@@ -1096,21 +1117,74 @@ def _build_adjacent_index(
                 if not LOT_IDENTIFIER_PATTERN.match(str(gid).strip()):
                     continue
                 claims[gid].add(numero)
+            for item in order.get("annex_videos") or []:
+                if not isinstance(item, dict):
+                    continue
+                lot_raw = str(item.get("lot") or "").strip()
+                video_name = str(item.get("video_name") or "").strip()
+                if not lot_raw or not video_name or is_excluded_video_name(video_name):
+                    continue
+                key = _video_match_key(video_name)
+                if key:
+                    normalized_lot = _normalize_lot_id(lot_raw)
+                    annex_keys[normalized_lot].add(key)
+                    base_lot = _base_lot_id(normalized_lot)
+                    if base_lot != normalized_lot:
+                        annex_keys[base_lot].add(key)
 
-        for gid in groups:
-            index[gid] = {
-                "month": month,
-                "bdc_numbers": sorted(claims.get(gid, set()), key=_bdc_sort_key),
-                "in_report": True,
-            }
-        for gid, numbers in claims.items():
-            if gid not in index:
-                index[gid] = {
+        for gid in sorted(set(groups) | set(claims), key=_sort_key):
+            in_report = gid in groups
+            report_video_keys = _group_video_keys(groups[gid]) if in_report else set()
+            base_gid = _base_lot_id(gid)
+            lot_annex_keys = annex_keys.get(gid, set()) | annex_keys.get(base_gid, set())
+            index[gid].append(
+                {
                     "month": month,
-                    "bdc_numbers": sorted(numbers, key=_bdc_sort_key),
-                    "in_report": False,
+                    "bdc_numbers": sorted(claims.get(gid, set()), key=_bdc_sort_key),
+                    "in_report": in_report,
+                    "video_keys": report_video_keys | lot_annex_keys,
                 }
+            )
     return index
+
+
+def _match_adjacent_lot(
+    gid: str,
+    adjacent_index: Dict[str, List[Dict[str, Any]]],
+    *,
+    current_video_keys: Optional[Set[str]] = None,
+) -> Optional[Dict[str, Any]]:
+    """Return the best adjacent-month match for ``gid``, ignoring reused lot numbers with different videos."""
+    candidates: List[Dict[str, Any]] = list(adjacent_index.get(gid) or [])
+    base_gid = _base_lot_id(gid)
+    if base_gid != gid:
+        candidates.extend(adjacent_index.get(base_gid) or [])
+    if not candidates:
+        return None
+
+    has_current_videos = bool(current_video_keys)
+    matched: List[Dict[str, Any]] = []
+    for entry in candidates:
+        adj_videos = entry.get("video_keys") or set()
+        if has_current_videos and adj_videos:
+            assert current_video_keys is not None
+            if not (current_video_keys & adj_videos):
+                continue
+        matched.append(entry)
+
+    if not matched:
+        return None
+
+    matched.sort(
+        key=lambda item: (bool(item.get("bdc_numbers")), str(item.get("month") or "")),
+        reverse=True,
+    )
+    chosen = matched[0]
+    return {
+        "month": chosen["month"],
+        "bdc_numbers": list(chosen["bdc_numbers"]),
+        "in_report": bool(chosen["in_report"]),
+    }
 
 
 def _expected_category(duration: float) -> str:
@@ -1247,7 +1321,7 @@ def _build_cluster_diagnostic(
     missing_reporting_ids: Sequence[str],
     production_files: List[dict],
     overlap_map: Dict[str, List[str]],
-    adjacent_index: Dict[str, Dict[str, Any]],
+    adjacent_index: Dict[str, List[Dict[str, Any]]],
     annex_index: Optional[Dict[str, List[dict]]] = None,
     video_reconciliation: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Optional[dict], List[dict], Dict[str, bool]]:
@@ -1276,9 +1350,19 @@ def _build_cluster_diagnostic(
         )
 
     overlap_lots = [gid for gid in cluster_ids if gid in overlap_map]
-    adjacent_hits = [
-        (gid, adjacent_index[gid]) for gid in missing_reporting_ids if gid in adjacent_index
-    ]
+    adjacent_hits: List[Tuple[str, Dict[str, Any]]] = []
+    for gid in missing_reporting_ids:
+        annex_entries = (annex_index or {}).get(gid) or (
+            (annex_index or {}).get(_base_lot_id(gid), [])
+        )
+        annex_lot_keys = {str(item.get("key") or "") for item in annex_entries if item.get("key")}
+        matched = _match_adjacent_lot(
+            gid,
+            adjacent_index,
+            current_video_keys=annex_lot_keys or None,
+        )
+        if matched is not None:
+            adjacent_hits.append((gid, matched))
 
     if billed_unknown:
         diagnostics.append(
@@ -1642,7 +1726,11 @@ def compare_reports(
             "id_camille": gid,
             "person": reporting_groups[gid]["person"],
             "categories": reporting_groups[gid]["categories"],
-            "adjacent_month": adjacent_index.get(gid) or adjacent_index.get(_base_lot_id(gid)),
+            "adjacent_month": _match_adjacent_lot(
+                gid,
+                adjacent_index,
+                current_video_keys=_group_video_keys(reporting_groups[gid]),
+            ),
         }
         for gid in missing_invoices
     ]

@@ -354,6 +354,91 @@ def test_adjacent_range_does_not_create_phantom_lots():
     assert missing["adjacent_month"] is None
 
 
+def test_adjacent_reused_lot_number_with_different_videos_is_ignored():
+    """Un numéro de lot réutilisé avec d'autres vidéos le mois suivant n'est pas « déjà facturé »."""
+    report = _report({"354": {"short": _category(1, ["nov-video.mp4"])}})
+    adjacent = {
+        "2026-10": {
+            "report": _report({"354": {"standard": _category(1, ["oct-video.mp4"])}}),
+            "bdc": [_order("BDC-26-1872", "LOT 354", [])],
+        }
+    }
+
+    result = compare_reports(report, [], adjacent_months=adjacent)
+
+    missing = result["missing_invoices"][0]
+    assert missing["id_camille"] == "354"
+    assert missing["adjacent_month"] is None
+
+
+def test_adjacent_same_lot_and_same_video_is_detected():
+    report = _report({"354": {"short": _category(1, ["Shared-Video.mp4"])}})
+    adjacent = {
+        "2026-10": {
+            "report": _report({"354": {"short": _category(1, ["shared-video.mov"])}}),
+            "bdc": [_order("BDC-26-1872", "LOT 354", [])],
+        }
+    }
+
+    result = compare_reports(report, [], adjacent_months=adjacent)
+
+    missing = result["missing_invoices"][0]
+    assert missing["id_camille"] == "354"
+    assert missing["adjacent_month"] == {
+        "month": "2026-10",
+        "bdc_numbers": ["BDC-26-1872"],
+        "in_report": True,
+    }
+
+
+def test_adjacent_detailed_bdc_with_different_videos_is_ignored():
+    report = _report({"354": {"short": _category(1, ["nov-video.mp4"])}})
+    adjacent = {
+        "2026-12": {
+            "report": _report({}),
+            "bdc": [
+                {
+                    "numero_bdc": "BDC-M6-0099",
+                    "reference": "LOT 354",
+                    "references": ["LOT 354"],
+                    "concerned_lots": ["354"],
+                    "annex_videos": [{"lot": "354", "video_name": "dec-other-video.mp4"}],
+                    "articles": [],
+                }
+            ],
+        }
+    }
+
+    result = compare_reports(report, [], adjacent_months=adjacent)
+
+    missing = result["missing_invoices"][0]
+    assert missing["id_camille"] == "354"
+    assert missing["adjacent_month"] is None
+
+
+def test_adjacent_both_neighbors_prefers_matching_month():
+    report = _report({"354": {"short": _category(1, ["nov-video.mp4"])}})
+    adjacent = {
+        "2026-10": {
+            "report": _report({"354": {"standard": _category(1, ["oct-video.mp4"])}}),
+            "bdc": [_order("BDC-OCT", "LOT 354", [])],
+        },
+        "2026-12": {
+            "report": _report({}),
+            "bdc": [_order("BDC-DEC", "LOT 354", [])],
+        },
+    }
+
+    result = compare_reports(report, [], adjacent_months=adjacent)
+
+    missing = result["missing_invoices"][0]
+    assert missing["adjacent_month"] == {
+        "month": "2026-12",
+        "bdc_numbers": ["BDC-DEC"],
+        "in_report": False,
+    }
+
+
 def test_unknown_bdc_articles_block_certification():
     report = _report({"1": {"short": _category(1, ["v1.mp4"])}})
     bdc = [

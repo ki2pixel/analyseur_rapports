@@ -170,6 +170,69 @@ def test_create_draft_and_exports(billing_client):
     assert pdf_response.data.startswith(b"%PDF")
 
 
+def test_export_omits_already_billed_adjacent_month_section(billing_client):
+    client, tmp_path = billing_client
+    snapshot = {
+        "month": "2026-10",
+        "generated_at": "2026-10-31T10:00:00+00:00",
+        "analysis": {
+            "cluster_results": [
+                {
+                    "cluster_key": "1",
+                    "label": "Lot 1",
+                    "cluster_ids": ["1"],
+                    "bdc_numbers": ["BDC-1"],
+                    "billed": {"short": 2, "standard": 1, "medium": 0, "long": 0},
+                    "actual": {"short": 2, "standard": 1, "medium": 0, "long": 0},
+                    "billed_unknown": 0,
+                    "billed_total": 3,
+                    "actual_total": 3,
+                }
+            ],
+            "missing_invoices": [
+                {
+                    "id_camille": "354",
+                    "person": "Camille",
+                    "categories": {"short": {"count": 1}},
+                    "adjacent_month": {
+                        "month": "2026-09",
+                        "bdc_numbers": ["BDC-OLD"],
+                        "in_report": True,
+                    },
+                }
+            ],
+            "unexpected_ids": [],
+            "overlapping_bdc_lots": [],
+            "certification": {"is_certified": False, "blocking_issues": 1},
+            "conformity": {"score": 100.0, "compliant_orders": 1, "total_orders": 1},
+            "issues_count": 1,
+        },
+    }
+    (tmp_path / "reconciliation" / "2026-10.json").write_text(
+        json.dumps(snapshot), encoding="utf-8"
+    )
+
+    page = client.post(
+        "/draft",
+        data={"month": "2026-10", "billing_basis": "actual_capped", "vat_rate": "0.00"},
+        follow_redirects=True,
+    )
+    assert page.status_code == 200
+    index_html = page.get_data(as_text=True)
+    assert "Lot 354 déjà facturé sur un mois voisin : non provisionné." in index_html
+
+    exported = client.get("/export/html?month=2026-10&version=1")
+    assert exported.status_code == 200
+    body = exported.get_data(as_text=True)
+    assert "Lots déjà facturés sur un mois voisin" not in body
+    assert "BDC-OLD" not in body
+    assert "2026-09" not in body
+
+    pdf_response = client.get("/export/pdf?month=2026-10&version=1")
+    assert pdf_response.status_code == 200
+    assert pdf_response.data.startswith(b"%PDF")
+
+
 def test_recompute_preserves_manual_lines_on_draft(billing_client):
     client, _ = billing_client
     client.post(

@@ -49,7 +49,9 @@ convention mensuelle.
     `issues_count == 0` (aucun chevauchement, aucun lot sans BDC, aucun lot facturé sans
     dossier vidéo, aucun cluster non conforme).
 - **Décalages inter-mois (`_load_adjacent_months`)** : charge automatiquement les mois `M−1`
-  et `M+1` disponibles pour signaler les lots déjà présents ou facturés sur un mois voisin.
+  et `M+1` disponibles pour signaler les lots déjà présents ou facturés sur un mois voisin
+  (lorsque les deux mois contiennent des titres vidéo pour un même numéro de lot, seuls
+  les lots partageant au moins un titre sont rapprochés afin d’ignorer les numéros réutilisés).
 
 ## Rapprochement vidéo détaillé et Option A
 

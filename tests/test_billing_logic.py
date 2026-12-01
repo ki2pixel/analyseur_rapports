@@ -264,6 +264,119 @@ def test_adjacent_missing_lot_is_not_provisioned():
     assert version["totals"]["ht_cents"] == 400
 
 
+def test_adjacent_present_in_report_without_bdc_is_still_provisioned():
+    report = _reporting(("1", {"short": 1}), ("2", {"short": 2}))
+    bdc = [_bdc("BDC-1", "01/10/2026", [(SHORT, 1, 4)])]
+    snapshot = {
+        "analysis": {
+            "cluster_results": [
+                {
+                    "cluster_key": "1",
+                    "label": "Lot 1",
+                    "cluster_ids": ["1"],
+                    "bdc_numbers": ["BDC-1"],
+                    "billed": {"short": 1, "standard": 0, "medium": 0, "long": 0},
+                    "actual": {"short": 1, "standard": 0, "medium": 0, "long": 0},
+                    "billed_unknown": 0,
+                    "billed_total": 1,
+                    "actual_total": 1,
+                }
+            ],
+            "missing_invoices": [
+                {
+                    "id_camille": "2",
+                    "person": "Camille",
+                    "categories": {"short": {"count": 2}},
+                    "adjacent_month": {
+                        "month": "2026-09",
+                        "bdc_numbers": [],
+                        "in_report": True,
+                    },
+                }
+            ],
+            "unexpected_ids": [],
+            "overlapping_bdc_lots": [],
+            "certification": {"is_certified": False, "blocking_issues": 1},
+            "conformity": {"score": 100.0, "compliant_orders": 1, "total_orders": 1},
+            "issues_count": 1,
+        }
+    }
+    version = build_draft(
+        month="2026-10",
+        reporting_payload=report,
+        bdc_payload=bdc,
+        snapshot=snapshot,
+        version=1,
+    )
+    provision = next(line for line in version["lines"] if line["kind"] == "uncovered")
+    assert provision["total_cents"] == 800
+    assert version["already_billed"] == []
+    assert version["totals"]["ht_cents"] == 1200
+
+
+def test_reused_lot_number_across_adjacent_months_is_provisioned_end_to_end():
+    from libs.reconciliation import compare_reports
+
+    oct_report = {
+        "month": "2026-10",
+        "report": [
+            {
+                "id_camille": "354",
+                "person": "Camille",
+                "categories": {
+                    "short": {"count": 0, "files": []},
+                    "standard": {"count": 1, "files": ["oct-354.mp4"]},
+                    "medium": {"count": 0, "files": []},
+                    "long": {"count": 0, "files": []},
+                },
+            }
+        ],
+    }
+    oct_bdc = [_bdc("BDC-OCT", "30/10/2026", [(STANDARD, 1, 8)], lots=("354",))]
+    nov_report = {
+        "month": "2026-11",
+        "report": [
+            {
+                "id_camille": "1",
+                "person": "Camille",
+                "categories": {
+                    "short": {"count": 1, "files": ["nov-1.mp4"]},
+                    "standard": {"count": 0, "files": []},
+                    "medium": {"count": 0, "files": []},
+                    "long": {"count": 0, "files": []},
+                },
+            },
+            {
+                "id_camille": "354",
+                "person": "Camille",
+                "categories": {
+                    "short": {"count": 1, "files": ["nov-354.mp4"]},
+                    "standard": {"count": 0, "files": []},
+                    "medium": {"count": 0, "files": []},
+                    "long": {"count": 0, "files": []},
+                },
+            },
+        ],
+    }
+    nov_bdc = [_bdc("BDC-NOV", "10/11/2026", [(SHORT, 1, 4)], lots=("1",))]
+    analysis = compare_reports(
+        nov_report,
+        nov_bdc,
+        adjacent_months={"2026-10": {"report": oct_report, "bdc": oct_bdc}},
+    )
+    version = build_draft(
+        month="2026-11",
+        reporting_payload=nov_report,
+        bdc_payload=nov_bdc,
+        snapshot={"analysis": analysis},
+        version=1,
+    )
+    provision = next(line for line in version["lines"] if line["kind"] == "uncovered")
+    assert provision["total_cents"] == 400
+    assert version["already_billed"] == []
+    assert version["totals"]["ht_cents"] == 800
+
+
 def test_missing_rate_blocks_provision_for_uncovered_category():
     report = _reporting(("1", {"medium": 2}))
     bdc = [_bdc("BDC-1", "01/10/2026", [(SHORT, 1, 4)])]

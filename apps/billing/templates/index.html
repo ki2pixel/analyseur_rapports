@@ -426,7 +426,7 @@
                     {% endfor %}
                     {% for item in line.detail.already_billed|default([]) %}
                     <span class="badge badge--neutral badge--xs">
-                      Lot {{ item.lot }} · déjà facturé en {{ item.adjacent_month.month|default('mois voisin') }}
+                      Lot {{ item.lot }} · déjà facturé en {{ item.adjacent_month.month|default('mois voisin') }} (non provisionné)
                     </span>
                     {% endfor %}
                     {% else %}

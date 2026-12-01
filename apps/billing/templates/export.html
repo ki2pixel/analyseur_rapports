@@ -131,17 +131,6 @@
       </section>
     {% endif %}
 
-    {% if version.already_billed %}
-      <section class="doc-card">
-        <h2>Lots déjà facturés sur un mois voisin</h2>
-        <ul>
-          {% for item in version.already_billed %}
-            <li>Lot {{ item.lot }} — {{ item.adjacent_month.month|default('mois voisin') }}{% if item.adjacent_month.bdc_numbers %} · {{ item.adjacent_month.bdc_numbers|join(', ') }}{% endif %}</li>
-          {% endfor %}
-        </ul>
-      </section>
-    {% endif %}
-
     {% if diff and diff.has_changes %}
       <section class="doc-card doc-card--flow">
         <h2>Évolution depuis la version {{ version.version - 1 }}</h2>

@@ -1,6 +1,6 @@
 {
   "month": "2026-11",
-  "total_mp4": 150,
+  "total_mp4": 184,
   "group_totals": {
     "2 Camille": 3,
     "8 Camille": 5,
@@ -80,7 +80,26 @@
     "291 Camille": 1,
     "296 Camille": 4,
     "306 Camille": 1,
-    "311 Camille": 3
+    "311 Camille": 3,
+    "313 Camille": 1,
+    "315 Camille": 1,
+    "320 Camille": 2,
+    "326 Camille": 1,
+    "331 Camille": 2,
+    "334 Camille": 1,
+    "336 Camille": 1,
+    "340 Camille": 2,
+    "350 Camille": 3,
+    "353 Camille": 2,
+    "354 Camille": 1,
+    "356 Camille": 4,
+    "359 Camille": 2,
+    "372 Camille": 1,
+    "373 Camille": 4,
+    "377 Camille": 1,
+    "379 Camille": 1,
+    "380 Camille": 3,
+    "383 Camille": 1
   },
   "report": [
     {
@@ -3540,6 +3559,820 @@
           "files_detail": []
         }
       }
+    },
+    {
+      "id_camille": "313",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 1,
+          "files": [
+            "PP - LRDP - Karine Dubernet.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "PP - LRDP - Karine Dubernet.mp4",
+              "duration_sec": 354.36,
+              "category": "medium"
+            }
+          ]
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "315",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "PP - Seul contre tous - Éric Dupond-Moretti et Marine Tondelier débattent du droit de manifester .mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "PP - Seul contre tous - Éric Dupond-Moretti et Marine Tondelier débattent du droit de manifester .mp4",
+              "duration_sec": 91.4,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "320",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 2,
+          "files": [
+            "6ter - LRDLR - Aline appelle un collègue avant d'emprunter une route dangereuse.mp4",
+            "6ter - LRDLR - Elle démarre sans refermer la porte de son camion.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "6ter - LRDLR - Aline appelle un collègue avant d'emprunter une route dangereuse.mp4",
+              "duration_sec": 75.92,
+              "category": "short"
+            },
+            {
+              "name": "6ter - LRDLR - Elle démarre sans refermer la porte de son camion.mp4",
+              "duration_sec": 46.28,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "326",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "SHORT Chocoat micro ondeTOUSENCUISINE_S5_E2_TAT_M6_1.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "SHORT Chocoat micro ondeTOUSENCUISINE_S5_E2_TAT_M6_1.mp4",
+              "duration_sec": 37.56,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "331",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "M6 - YAQ - EM1 - Prédiff 2 - Laurent interrompt l’émission pour pousser une demande en mariage.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "M6 - YAQ - EM1 - Prédiff 2 - Laurent interrompt l’émission pour pousser une demande en mariage.mp4",
+              "duration_sec": 83.64,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 1,
+          "files": [
+            "M6 - YAQ - EM1 - Prédiff 1 - Il a eu un coup de foudre en regardant un reportage télé.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "M6 - YAQ - EM1 - Prédiff 1 - Il a eu un coup de foudre en regardant un reportage télé.mp4",
+              "duration_sec": 181.48,
+              "category": "standard"
+            }
+          ]
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "334",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 1,
+          "files": [
+            "M6 - YAQ - EM5 - Postdiff 1 - Contre toute attente, ce papa accepte d’ouvrir le rideau.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "M6 - YAQ - EM5 - Postdiff 1 - Contre toute attente, ce papa accepte d’ouvrir le rideau.mp4",
+              "duration_sec": 129.64,
+              "category": "standard"
+            }
+          ]
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "336",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "DIANE_TAT_M6.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "DIANE_TAT_M6.mp4",
+              "duration_sec": 59.48,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "340",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 2,
+          "files": [
+            "Extrait 7 Ingrid.mp4",
+            "M6+MAX - CLF - EP8 - Manon ne comprend pas le projet gaming room de julien.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "Extrait 7 Ingrid.mp4",
+              "duration_sec": 43.6,
+              "category": "short"
+            },
+            {
+              "name": "M6+MAX - CLF - EP8 - Manon ne comprend pas le projet gaming room de julien.mp4",
+              "duration_sec": 71.32,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "350",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 3,
+          "files": [
+            "UJUD - ACHAT APPART.mp4",
+            "UJUD - MAISON ANCIENNE.mp4",
+            "UJUD - RECHERCHE MAISON.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "UJUD - ACHAT APPART.mp4",
+              "duration_sec": 139.76,
+              "category": "standard"
+            },
+            {
+              "name": "UJUD - MAISON ANCIENNE.mp4",
+              "duration_sec": 212.52,
+              "category": "standard"
+            },
+            {
+              "name": "UJUD - RECHERCHE MAISON.mp4",
+              "duration_sec": 229.6,
+              "category": "standard"
+            }
+          ]
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "353",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 2,
+          "files": [
+            "UJUD - ACHATS EN LIGNE.mp4",
+            "UJUD - PICKUP A PIED.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "UJUD - ACHATS EN LIGNE.mp4",
+              "duration_sec": 103.44,
+              "category": "short"
+            },
+            {
+              "name": "UJUD - PICKUP A PIED.mp4",
+              "duration_sec": 98.68,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "354",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "6ter - LRLDL - Un déchargement XXL pour Marie.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "6ter - LRLDL - Un déchargement XXL pour Marie.mp4",
+              "duration_sec": 64.24,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "356",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 4,
+          "files": [
+            "Fabien est en couple avec une autre femme que Charlotte !.mp4",
+            "Fabien et Charlotte leur histoire est terminée... et on sait pourquoi.mp4",
+            "Karène veut présenter un homme très... bien pourvu à Marie-Christine !.mp4",
+            "Marie-Christine et Daniel se sont revus après la semaine à la ferme !.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "Fabien est en couple avec une autre femme que Charlotte !.mp4",
+              "duration_sec": 99.03999999999999,
+              "category": "short"
+            },
+            {
+              "name": "Fabien et Charlotte leur histoire est terminée... et on sait pourquoi.mp4",
+              "duration_sec": 86.2,
+              "category": "short"
+            },
+            {
+              "name": "Karène veut présenter un homme très... bien pourvu à Marie-Christine !.mp4",
+              "duration_sec": 49.44,
+              "category": "short"
+            },
+            {
+              "name": "Marie-Christine et Daniel se sont revus après la semaine à la ferme !.mp4",
+              "duration_sec": 84.76,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "359",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 2,
+          "files": [
+            "RECONVERTI_TAT_M6.mp4",
+            "TENTATIVE DE MEURTRE_TAT_M6.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "RECONVERTI_TAT_M6.mp4",
+              "duration_sec": 168.88,
+              "category": "standard"
+            },
+            {
+              "name": "TENTATIVE DE MEURTRE_TAT_M6.mp4",
+              "duration_sec": 174.64,
+              "category": "standard"
+            }
+          ]
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "372",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "6ter - LRDLR - Maïlys improvise un coussin avec les moyens du bord.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "6ter - LRDLR - Maïlys improvise un coussin avec les moyens du bord.mp4",
+              "duration_sec": 42.28,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "373",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 4,
+          "files": [
+            "Des bornes de recharge électrique sans câble, c’est possible !.mp4",
+            "Le retour de la Peugeot 208 GTI, en version électrique.mp4",
+            "Un musée d’ancienne voiture américaine le long de la route 66.mp4",
+            "Une différence entre l’IA en Chine et en Europe.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "Des bornes de recharge électrique sans câble, c’est possible !.mp4",
+              "duration_sec": 88.36,
+              "category": "short"
+            },
+            {
+              "name": "Le retour de la Peugeot 208 GTI, en version électrique.mp4",
+              "duration_sec": 72.68,
+              "category": "short"
+            },
+            {
+              "name": "Un musée d’ancienne voiture américaine le long de la route 66.mp4",
+              "duration_sec": 77.72,
+              "category": "short"
+            },
+            {
+              "name": "Une différence entre l’IA en Chine et en Europe.mp4",
+              "duration_sec": 90.2,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "377",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "Cette pâtissière est complètement fan de Cyril Lignac.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "Cette pâtissière est complètement fan de Cyril Lignac.mp4",
+              "duration_sec": 78.08,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "379",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "Gulli - Totally Spies - Les spies se transforment en fées.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "Gulli - Totally Spies - Les spies se transforment en fées.mp4",
+              "duration_sec": 86.36,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "380",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 3,
+          "files": [
+            "Gulli - Les 100 vidéos --.mp4",
+            "PP - Apocalypse now.mp4",
+            "PP - Twister.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "Gulli - Les 100 vidéos --.mp4",
+              "duration_sec": 49.36,
+              "category": "short"
+            },
+            {
+              "name": "PP - Apocalypse now.mp4",
+              "duration_sec": 43.44,
+              "category": "short"
+            },
+            {
+              "name": "PP - Twister.mp4",
+              "duration_sec": 63.8,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
+    },
+    {
+      "id_camille": "383",
+      "person": "Camille",
+      "categories": {
+        "short": {
+          "label": "vidéo courte (moins de 2 min)",
+          "count": 1,
+          "files": [
+            "Jérôme Anthony transforme Cyril Lignac en pain d’épices.mp4"
+          ],
+          "files_detail": [
+            {
+              "name": "Jérôme Anthony transforme Cyril Lignac en pain d’épices.mp4",
+              "duration_sec": 57.92,
+              "category": "short"
+            }
+          ]
+        },
+        "standard": {
+          "label": "vidéo standard (entre 2 et 5 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "medium": {
+          "label": "vidéo moyenne (entre 5 et 8 minutes)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        },
+        "long": {
+          "label": "vidéo longue (8 min et plus)",
+          "count": 0,
+          "files": [],
+          "files_detail": []
+        }
+      }
     }
   ],
   "warnings": [
@@ -3558,6 +4391,7 @@
     "Format ignoré : MSL1.mov (lot 78).",
     "Format ignoré : MSL1.mov (lot 79).",
     "Format ignoré : MSL1.mov (lot 80).",
-    "1 bon(s) de commande détaillé(s) : vidéos issues de l'annexe."
+    "3 bon(s) de commande détaillé(s) : vidéos issues de l'annexe.",
+    "Information : BDC de plusieurs mois (2026-11 (3), 2026-12 (1)) regroupés sous 2026-11."
   ]
 }

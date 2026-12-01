@@ -201,7 +201,11 @@ C’est le scénario principal de régularisation.
 2. Refaire **« Transmettre à la facturation »**.
 3. Dans l’acte 4, créer une **nouvelle version** depuis la version gelée.
 
-Les lots déjà facturés sur un mois voisin sont automatiquement exclus de la provision.
+Les lots réellement déjà facturés sur un mois voisin (BDC adjacent, avec recoupement des
+titres vidéo lorsque le lot existe sur les deux mois) sont automatiquement exclus de la
+provision ; ils restent visibles dans les points d’attention internes de l’acte 4 mais ne
+figurent pas dans les exports client HTML/PDF afin de garder le document centré sur le mois
+facturé.
 
 ### E. Un taux manque pour une catégorie
 

@@ -564,7 +564,7 @@ def build_draft(
         lot = str(item.get("id_camille") or "")
         person = str(item.get("person") or "")
         adjacent = item.get("adjacent_month")
-        if adjacent:
+        if adjacent and adjacent.get("bdc_numbers"):
             already_billed.append(
                 {
                     "lot": lot,
